@@ -9,6 +9,10 @@ public sealed class ChurchTests
 
     private const int OutOfRangeWorshipStyleOffset = 1;
 
+    private const double Equator = 0;
+
+    private const double PrimeMeridian = 0;
+
     [Fact]
     public void Build_AllValidInput_ReturnsChurch()
     {
@@ -162,11 +166,11 @@ public sealed class ChurchTests
     public void Build_ZeroZeroCoordinates_IsAllowed()
     {
         // Act
-        var church = PopulatedBuilder().WithLatitude(0).WithLongitude(0).Build();
+        var church = PopulatedBuilder().WithLatitude(Equator).WithLongitude(PrimeMeridian).Build();
 
         // Assert
-        Assert.Equal(0, church.Latitude);
-        Assert.Equal(0, church.Longitude);
+        Assert.Equal(Equator, church.Latitude);
+        Assert.Equal(PrimeMeridian, church.Longitude);
     }
 
     [Theory]

@@ -22,6 +22,16 @@ public sealed class ChurchBuilder
 
     public const int ConfidenceScoreScale = 4;
 
+    private const string LatitudeRefusal = "Latitude must be between -90 and 90.";
+
+    private const string LongitudeRefusal = "Longitude must be between -180 and 180.";
+
+    private const string StateRefusal = "State must be a USPS state code.";
+
+    private const string WorshipStyleRefusal = "WorshipStyle must be 0-5 (Unknown..Liturgical).";
+
+    private const string ConfidenceScoreRefusal = "ConfidenceScore must be between 0 and 1.";
+
     private Guid? _id;
     private string? _canonicalName;
     private string? _slug;
@@ -84,7 +94,7 @@ public sealed class ChurchBuilder
     {
         if (latitude is < MinLatitude or > MaxLatitude)
         {
-            throw new ArgumentOutOfRangeException(nameof(latitude), latitude, "Latitude must be between -90 and 90.");
+            throw new ArgumentOutOfRangeException(nameof(latitude), latitude, LatitudeRefusal);
         }
 
         _latitude = latitude;
@@ -95,7 +105,7 @@ public sealed class ChurchBuilder
     {
         if (longitude is < MinLongitude or > MaxLongitude)
         {
-            throw new ArgumentOutOfRangeException(nameof(longitude), longitude, "Longitude must be between -180 and 180.");
+            throw new ArgumentOutOfRangeException(nameof(longitude), longitude, LongitudeRefusal);
         }
 
         _longitude = longitude;
@@ -123,7 +133,7 @@ public sealed class ChurchBuilder
     {
         if (!Enum.IsDefined(state))
         {
-            throw new ArgumentOutOfRangeException(nameof(state), state, "State must be a USPS state code.");
+            throw new ArgumentOutOfRangeException(nameof(state), state, StateRefusal);
         }
 
         _state = state;
@@ -169,7 +179,7 @@ public sealed class ChurchBuilder
     {
         if (worshipStyle is < MinWorshipStyle or > MaxWorshipStyle)
         {
-            throw new ArgumentOutOfRangeException(nameof(worshipStyle), worshipStyle, "WorshipStyle must be 0-5 (Unknown..Liturgical).");
+            throw new ArgumentOutOfRangeException(nameof(worshipStyle), worshipStyle, WorshipStyleRefusal);
         }
 
         _worshipStyle = worshipStyle;
@@ -215,7 +225,7 @@ public sealed class ChurchBuilder
     {
         if (confidenceScore is < MinConfidenceScore or > MaxConfidenceScore)
         {
-            throw new ArgumentOutOfRangeException(nameof(confidenceScore), confidenceScore, "ConfidenceScore must be between 0 and 1.");
+            throw new ArgumentOutOfRangeException(nameof(confidenceScore), confidenceScore, ConfidenceScoreRefusal);
         }
 
         _confidenceScore = confidenceScore;

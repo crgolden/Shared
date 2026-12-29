@@ -4,6 +4,8 @@ public sealed class ServiceScheduleBuilder
 {
     public const byte MaxDayOfWeek = 6;
 
+    private const string DayOfWeekRefusal = "DayOfWeek must be 0 (Sunday) through 6 (Saturday).";
+
     private Guid? _id;
     private Guid? _churchId;
     private Guid? _campusId;
@@ -45,7 +47,7 @@ public sealed class ServiceScheduleBuilder
     {
         if (dayOfWeek > MaxDayOfWeek)
         {
-            throw new ArgumentOutOfRangeException(nameof(dayOfWeek), dayOfWeek, "DayOfWeek must be 0 (Sunday) through 6 (Saturday).");
+            throw new ArgumentOutOfRangeException(nameof(dayOfWeek), dayOfWeek, DayOfWeekRefusal);
         }
 
         _dayOfWeek = dayOfWeek;

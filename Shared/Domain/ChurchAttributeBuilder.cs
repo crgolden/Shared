@@ -10,6 +10,8 @@ public sealed class ChurchAttributeBuilder
 
     public const int ConfidenceScale = 4;
 
+    private const string ConfidenceRefusal = "Confidence must be between 0 and 1.";
+
     private Guid? _id;
     private Guid? _churchId;
     private string? _key;
@@ -78,7 +80,7 @@ public sealed class ChurchAttributeBuilder
     {
         if (confidence is < MinConfidence or > MaxConfidence)
         {
-            throw new ArgumentOutOfRangeException(nameof(confidence), confidence, "Confidence must be between 0 and 1.");
+            throw new ArgumentOutOfRangeException(nameof(confidence), confidence, ConfidenceRefusal);
         }
 
         _confidence = confidence;

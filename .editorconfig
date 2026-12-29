@@ -629,7 +629,7 @@ dotnet_diagnostic.SA1633.severity = none
 dotnet_diagnostic.SA1600.severity = silent
 
 # CS1591: Missing XML comment for publicly visible type or member — GenerateDocumentationFile is on
-# for NuGet packaging metadata, but XML doc is not used in this codebase (AGENTS/COMMENTS.md), so
+# for NuGet packaging metadata, but XML doc is not used in this codebase, so
 # per-member doc comments are never present (SA1600 above is already silenced for the same reason).
 dotnet_diagnostic.CS1591.severity = none
 
@@ -638,7 +638,7 @@ dotnet_diagnostic.CS1591.severity = none
 # that as an error otherwise. Suppressing is the documented companion fix for this combination.
 dotnet_diagnostic.SA0001.severity = none
 
-# XML doc is not used in this codebase (AGENTS/COMMENTS.md) — disable the full SA16xx doc-completeness
+# XML doc is not used in this codebase — disable the full SA16xx doc-completeness
 # family rather than let it fire on doc-comment fragments/partial doc left by removal.
 dotnet_diagnostic.sa1601.severity = none
 dotnet_diagnostic.sa1602.severity = none

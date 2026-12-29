@@ -82,7 +82,7 @@ dotnet test --project Shared.Tests.Unit --no-build --configuration Release -- --
 
 This package deploys by publishing to the `crgolden` GitHub Packages NuGet feed. `.github/workflows/publish.yml` builds, inspects and tests every push and pull request, then publishes on two paths:
 
-- **Every push to `main`** (`publish-preview`): GitVersion (`GitVersion.yml`, tool pinned in `dotnet-tools.json`)
+- **Every push to `main`** (`publish-preview`): GitVersion (`GitVersion.yml`, tool pinned in `.config/dotnet-tools.json`)
   computes the next version above the last `v*` tag: a patch bump by default, `+semver: minor` or `+semver: major` in a
   commit message to bump further, `+semver: none` to skip. In `ContinuousDeployment` mode the number carries no
   pre-release label, so the package is a plain `X.Y.Z`. The push uses `--skip-duplicate`, so only the first push after

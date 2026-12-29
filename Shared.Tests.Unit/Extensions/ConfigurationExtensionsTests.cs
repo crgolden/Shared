@@ -11,8 +11,8 @@ public sealed class ConfigurationExtensionsTests
     public void GetRequired_WhenTheKeyIsPresent_ReturnsItsValue()
     {
         // Arrange
-        var settingKey = $"key-{Guid.NewGuid():N}";
-        var settingValue = $"value-{Guid.NewGuid():N}";
+        var settingKey = Generated.NewSettingKey();
+        var settingValue = Generated.NewFieldValue();
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection([new KeyValuePair<string, string?>(settingKey, settingValue)])
             .Build();
@@ -28,7 +28,7 @@ public sealed class ConfigurationExtensionsTests
     public void GetRequired_WhenTheKeyIsMissing_ThrowsRatherThanReturningTheDefault()
     {
         // Arrange
-        var missingSettingKey = $"key-{Guid.NewGuid():N}";
+        var missingSettingKey = Generated.NewSettingKey();
         var configuration = new ConfigurationBuilder().Build();
 
         // Act
@@ -42,7 +42,7 @@ public sealed class ConfigurationExtensionsTests
     public void GetRequired_WhenAnIntKeyIsMissing_ThrowsRatherThanReturningZero()
     {
         // Arrange
-        var missingSettingKey = $"key-{Guid.NewGuid():N}";
+        var missingSettingKey = Generated.NewSettingKey();
         var configuration = new ConfigurationBuilder().Build();
 
         // Act
@@ -56,7 +56,7 @@ public sealed class ConfigurationExtensionsTests
     public void GetRequired_WhenABoolKeyIsMissing_ThrowsRatherThanReturningFalse()
     {
         // Arrange
-        var missingSettingKey = $"key-{Guid.NewGuid():N}";
+        var missingSettingKey = Generated.NewSettingKey();
         var configuration = new ConfigurationBuilder().Build();
 
         // Act
@@ -70,8 +70,8 @@ public sealed class ConfigurationExtensionsTests
     public void GetRequired_ForANonStringType_ConvertsTheConfiguredTextRatherThanFailing()
     {
         // Arrange
-        var settingKey = $"key-{Guid.NewGuid():N}";
-        var settingValue = Random.Shared.Next(1, 10_000);
+        var settingKey = Generated.NewSettingKey();
+        var settingValue = Generated.NewCount();
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection([
                 new KeyValuePair<string, string?>(settingKey, settingValue.ToString(CultureInfo.InvariantCulture)),

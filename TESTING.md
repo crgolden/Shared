@@ -22,7 +22,7 @@ dotnet build Shared.slnx --configuration Release
 dotnet test --project Shared.Tests.Unit --no-build --configuration Release -- --filter-trait "Category=Unit"
 ```
 
-With coverage, as CI measures it (`coverlet.console` is pinned in `dotnet-tools.json`):
+With coverage, as CI measures it (`coverlet.console` is pinned in `.config/dotnet-tools.json`):
 
 ```powershell
 dotnet tool restore

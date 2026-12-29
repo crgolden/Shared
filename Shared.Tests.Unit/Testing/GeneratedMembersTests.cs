@@ -6,6 +6,9 @@ using System.Reflection;
 [Trait("Category", "Unit")]
 public sealed class GeneratedMembersTests
 {
+    private const int FirstIndex = 0;
+    private const int NoRemainder = 0;
+
     public static TheoryData<string> ParameterlessGenerators() =>
         [
             .. typeof(Generated)
@@ -85,7 +88,7 @@ public sealed class GeneratedMembersTests
     {
         // Arrange
         var letter = Generated.NewLowercaseLetter();
-        var codePoint = char.ConvertToUtf32(letter, 0);
+        var codePoint = char.ConvertToUtf32(letter, FirstIndex);
 
         // Act
         var token = Generated.NewTokenFromCodePointRange(codePoint, codePoint);
@@ -360,7 +363,7 @@ public sealed class GeneratedMembersTests
 
         // Assert
         Assert.True(cursor > 0);
-        Assert.Equal(0, cursor % pageSize);
+        Assert.Equal(NoRemainder, cursor % pageSize);
     }
 
     [Fact]

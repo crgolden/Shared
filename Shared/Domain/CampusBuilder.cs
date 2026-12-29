@@ -10,6 +10,12 @@ public sealed class CampusBuilder
 
     public const double MaxLongitude = 180;
 
+    private const string StateRefusal = "State must be a USPS state code.";
+
+    private const string LatitudeRefusal = "Latitude must be between -90 and 90.";
+
+    private const string LongitudeRefusal = "Longitude must be between -180 and 180.";
+
     private Guid? _id;
     private Guid? _churchId;
     private string? _name;
@@ -76,7 +82,7 @@ public sealed class CampusBuilder
     {
         if (!Enum.IsDefined(state))
         {
-            throw new ArgumentOutOfRangeException(nameof(state), state, "State must be a USPS state code.");
+            throw new ArgumentOutOfRangeException(nameof(state), state, StateRefusal);
         }
 
         _state = state;
@@ -98,7 +104,7 @@ public sealed class CampusBuilder
     {
         if (latitude is < MinLatitude or > MaxLatitude)
         {
-            throw new ArgumentOutOfRangeException(nameof(latitude), latitude, "Latitude must be between -90 and 90.");
+            throw new ArgumentOutOfRangeException(nameof(latitude), latitude, LatitudeRefusal);
         }
 
         _latitude = latitude;
@@ -109,7 +115,7 @@ public sealed class CampusBuilder
     {
         if (longitude is < MinLongitude or > MaxLongitude)
         {
-            throw new ArgumentOutOfRangeException(nameof(longitude), longitude, "Longitude must be between -180 and 180.");
+            throw new ArgumentOutOfRangeException(nameof(longitude), longitude, LongitudeRefusal);
         }
 
         _longitude = longitude;

@@ -16,7 +16,7 @@ all three.
 | `Shared/Testing` | `Generated` (every test-data generator), `EnvironmentSetting` (typed environment-variable settings with defaults and bounds), `JsonPayload`, `DisplayPrice` |
 | `Shared.Tests.Unit` | the unit tier for all of the above ([TESTING.md](TESTING.md)) |
 | `.github/workflows/publish.yml` | build, inspect, test and analyze every change; publish previews from `main` and releases on demand |
-| `GitVersion.yml`, `dotnet-tools.json` | version computation, and the pinned GitVersion, coverlet and ReSharper tools |
+| `GitVersion.yml`, `.config/dotnet-tools.json` | version computation, and the pinned GitVersion, coverlet and ReSharper tools |
 | `.editorconfig`, `stylecop.json`, `Shared.sln.DotSettings` | analyzer severities, StyleCop settings, ReSharper naming abbreviations |
 | `Shared.snk`, `deeprog.png` | strong-name key and package icon |
 | `gate.ps1`, `gate.steps.psd1` | the maintainers' local gate: its entry point and its step list (README.md, "Gate") |
