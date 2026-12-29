@@ -433,7 +433,7 @@ public static class Generated
     private const int ActivitySourceNameFirstPartLength = 6;
     private const int ActivityNameSecondPartLength = 9;
     private const int ActivityNameFirstPartLength = 5;
-    private const int IPv4AddressBytesLength = 4;
+    private const int AddressBytesLength = 4;
     private const int CredentialIdBytesLength = 16;
     private const int PublicKeyBytesLength = 32;
     private const int AttestationObjectBytesLength = 24;
@@ -1241,7 +1241,7 @@ public static class Generated
         return bytes;
     }
 
-    public static byte[] NewIPv4AddressBytes() => NewByteSequence(IPv4AddressBytesLength);
+    public static byte[] NewIPv4AddressBytes() => NewByteSequence(AddressBytesLength);
 
     public static byte[] NewCredentialIdBytes() => NewByteSequence(CredentialIdBytesLength);
 
