@@ -90,6 +90,6 @@ This package deploys by publishing to the `crgolden` GitHub Packages NuGet feed.
 - **A manual run** (`workflow_dispatch`, `publish-release`): packs the `<Version>` in `Shared/Shared.csproj` as is
   (bump it first) and pushes the tag `v<version>`, which becomes the base for the next computed version.
 
-To predict the next computed version locally: `dotnet tool restore`, then `dotnet dotnet-gitversion /showvariable FullSemVer`.
+To predict the next computed version locally: `dotnet tool restore`, then `dotnet dotnet-gitversion --show-variable FullSemVer`.
 Both publish jobs need the full history (`fetch-depth: 0`): GitVersion walks back to the last tag, and SonarCloud
 reads blame to find new code.

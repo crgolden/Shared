@@ -1,7 +1,8 @@
-mode: ContinuousDeployment
-tag-prefix: '[vV]'
-branches:
-  main:
-    regex: ^main$
-    label: preview
-    increment: Patch
+calculation:
+  mode: ContinuousDeployment
+  tag-prefix: '[vV]'
+  branches:
+    main:
+      regex: ^main$
+      label: preview
+      increment: Patch

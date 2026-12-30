@@ -49,4 +49,7 @@ all three.
 - **SonarCloud treats `Shared` as production code**, including `Shared.Testing`, because the project references no
   test framework. Its hotspot rule on names containing `password` fires on any constant named that way, so a
   generator's shape constant is named for its content.
+- **GitVersion stays last in `.config/dotnet-tools.json`.** It ships one package per platform, and
+  `dotnet tool restore` then reads that package's file for every tool it restores after it, so a tool listed below
+  GitVersion fails to restore.
 - **The assembly is strong-named** (`SignAssembly` with `Shared.snk`) and ships symbols as a `.snupkg`.
